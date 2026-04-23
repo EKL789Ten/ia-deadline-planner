@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>IB IA Deadline Planner — reverse-engineer your six IAs</title>
+    <meta
+      name="description"
+      content="Paste your six IB Internal Assessment deadlines and get a week-by-week backward plan. See bottleneck weeks in red. Export to Google or Apple Calendar."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Fonts: Fraunces (display, scholarly serif) + Inter (body). Fontshare/Google. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="theme-color" content="#f3efe7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+      <div class="container header-row">
+        <a href="#" class="brand" aria-label="IB IA Deadline Planner — home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect
+              x="3"
+              y="6"
+              width="26"
+              height="22"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path d="M3 12h26" stroke="currentColor" stroke-width="2" />
+            <path d="M10 3v6M22 3v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="11" cy="19" r="1.4" fill="currentColor" />
+            <circle cx="16" cy="19" r="1.4" fill="currentColor" />
+            <circle cx="21" cy="19" r="1.4" fill="currentColor" />
+            <path
+              d="M9 24l3 2 6-5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="brand-name">IA Planner</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-list" role="list">
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#planner">Planner</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true" class="theme-icon"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <p class="eyebrow">For IB Diploma students · DP1 &amp; DP2</p>
+          <h1 id="hero-title" class="hero-title">
+            Six IAs. One plan.<br />
+            <span class="hero-accent">Reverse&#8209;engineered&nbsp;</span>week by week.
+          </h1>
+          <p class="hero-sub">
+            Paste your subjects and final deadlines. Get a backward-planned schedule with topic
+            approval, data collection, drafts, and teacher feedback blocks — plus a red-flagged
+            bottleneck heatmap so no week breaks you.
+          </p>
+          <div class="hero-ctas">
+            <a href="#planner" class="btn btn-primary">Start planning</a>
+            <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
+          </div>
+          <dl class="hero-stats" aria-label="Planner features at a glance">
+            <div><dt>Subjects</dt><dd>Up to 6</dd></div>
+            <div><dt>Phases per IA</dt><dd>6</dd></div>
+            <div><dt>Export</dt><dd>.ics + CSV</dd></div>
+            <div><dt>Privacy</dt><dd>Local-only</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how-it-works" class="how" aria-labelledby="how-title">
+        <div class="container">
+          <h2 id="how-title" class="section-title">How the plan is built</h2>
+          <p class="section-sub">
+            Every IA gets six phases, back-calculated from your final deadline. Defaults match the
+            way most IB teachers actually pace the work — tune them if your school differs.
+          </p>
+
+          <ol class="phase-list" role="list">
+            <li>
+              <span class="phase-num">01</span>
+              <h3>Topic approval</h3>
+              <p>Your research question or investigation focus, signed off by the teacher.</p>
+              <span class="phase-weeks">~1 week</span>
+            </li>
+            <li>
+              <span class="phase-num">02</span>
+              <h3>Research &amp; planning</h3>
+              <p>Source list, methodology, or proposal. Where humanities IAs start and sciences scope the experiment.</p>
+              <span class="phase-weeks">~2 weeks</span>
+            </li>
+            <li>
+              <span class="phase-num">03</span>
+              <h3>Data collection / analysis</h3>
+              <p>Experiments, primary research, fieldwork, or source analysis. Sciences default to 4 weeks.</p>
+              <span class="phase-weeks">~3–4 weeks</span>
+            </li>
+            <li>
+              <span class="phase-num">04</span>
+              <h3>Draft 1</h3>
+              <p>Full-length first draft submitted to your teacher.</p>
+              <span class="phase-weeks">~2 weeks</span>
+            </li>
+            <li>
+              <span class="phase-num">05</span>
+              <h3>Teacher feedback</h3>
+              <p>Built-in 14-day buffer because teachers rarely turn it around faster.</p>
+              <span class="phase-weeks">~2 weeks</span>
+            </li>
+            <li>
+              <span class="phase-num">06</span>
+              <h3>Revision &amp; final polish</h3>
+              <p>Final edits, bibliography, and submission.</p>
+              <span class="phase-weeks">~2 weeks</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PLANNER -->
+      <section id="planner" class="planner" aria-labelledby="planner-title">
+        <div class="container">
+          <h2 id="planner-title" class="section-title">Your planner</h2>
+          <p class="section-sub">
+            Enter up to six subjects with their final school deadline. Your plan generates live
+            below. Everything stays in your browser.
+          </p>
+
+          <form class="planner-form" aria-describedby="planner-help" novalidate>
+            <p id="planner-help" class="sr-only">
+              Each row is one Internal Assessment. Provide the subject, whether it is a science,
+              the final deadline from your school, and optionally an earlier IBO deadline.
+            </p>
+
+            <div class="form-grid" role="list" aria-label="IA entries">
+              <!-- Rows injected by JS -->
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" data-action="add-row">
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Add another IA
+              </button>
+              <button type="button" class="btn btn-ghost" data-action="load-sample">
+                Load sample
+              </button>
+              <button type="button" class="btn btn-ghost" data-action="clear-all">
+                Clear all
+              </button>
+            </div>
+          </form>
+
+          <!-- OUTPUT: summary stats -->
+          <div class="plan-output" aria-live="polite" aria-atomic="false">
+            <div class="summary-cards" id="summaryCards" role="list"></div>
+
+            <!-- BOTTLENECK HEATMAP -->
+            <section class="heatmap-section" aria-labelledby="heatmap-title">
+              <div class="section-head">
+                <div>
+                  <h3 id="heatmap-title">Bottleneck heatmap</h3>
+                  <p class="section-hint">
+                    Each cell is one week. Darker = more phases active that week. Weeks with three
+                    or more phases are flagged as bottlenecks.
+                  </p>
+                </div>
+                <div
+                  class="legend"
+                  role="img"
+                  aria-label="Legend: zero to four or more phases active per week"
+                >
+                  <span class="legend-item"><i class="sw sw-0" aria-hidden="true"></i>0</span>
+                  <span class="legend-item"><i class="sw sw-1" aria-hidden="true"></i>1</span>
+                  <span class="legend-item"><i class="sw sw-2" aria-hidden="true"></i>2</span>
+                  <span class="legend-item"><i class="sw sw-3" aria-hidden="true"></i>3+</span>
+                  <span class="legend-item">
+                    <i class="sw sw-alert" aria-hidden="true"></i> Bottleneck
+                  </span>
+                </div>
+              </div>
+
+              <div
+                class="heatmap-wrap"
+                id="heatmapWrap"
+                tabindex="0"
+                role="region"
+                aria-label="Week-by-week bottleneck heatmap, scrollable"
+              >
+                <p class="empty-state" id="heatmapEmpty">
+                  Add at least one IA with a final deadline to see your heatmap.
+                </p>
+              </div>
+            </section>
+
+            <!-- WEEKLY MILESTONES -->
+            <section class="milestones-section" aria-labelledby="milestones-title">
+              <div class="section-head">
+                <div>
+                  <h3 id="milestones-title">Week-by-week milestones</h3>
+                  <p class="section-hint">
+                    Every milestone for every IA, grouped by the week they're due.
+                  </p>
+                </div>
+                <div class="export-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-action="export-ics"
+                    aria-label="Download plan as .ics calendar file"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Export .ics
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    data-action="export-csv"
+                    aria-label="Download plan as CSV spreadsheet"
+                  >
+                    Export CSV
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    data-action="print"
+                    aria-label="Print or save plan as PDF"
+                  >
+                    Print / PDF
+                  </button>
+                </div>
+              </div>
+
+              <div id="milestonesList" class="milestones-list">
+                <p class="empty-state">Your weekly milestones will appear here.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="faq" aria-labelledby="faq-title">
+        <div class="container container-narrow">
+          <h2 id="faq-title" class="section-title">Frequently asked</h2>
+
+          <details class="faq-item">
+            <summary>Is my data sent anywhere?</summary>
+            <p>
+              No. Everything you enter is stored in your browser's local storage. Close the tab
+              and the data stays on your device only. Clear your browser data to wipe it.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What if my school's deadline differs from the IBO deadline?</summary>
+            <p>
+              Each row lets you enter both a school deadline and an optional IBO final deadline.
+              Your plan back-plans from the earlier of the two so you're never late to your
+              school's submission window.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>The default phase lengths don't match my teacher's pacing.</summary>
+            <p>
+              Open the "Customize phases" panel on any IA row to tune weeks per phase. Sciences
+              default to four weeks of data collection; humanities default to three weeks of
+              research.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does the bottleneck heatmap work?</summary>
+            <p>
+              Each week gets a count of how many IA phases are simultaneously active. Three or
+              more = flagged in red. That's your cue to shift an earlier phase forward before it
+              stacks.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I import straight into Google Calendar?</summary>
+            <p>
+              Yes. Use "Export .ics" — Google Calendar, Apple Calendar, and Outlook all accept
+              it. Each milestone becomes a calendar event on its due week.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-row">
+        <p>
+          Built for IB Diploma students. Not affiliated with the International Baccalaureate
+          Organization.
+        </p>
+        <p class="footer-meta">
+          Data stays in your browser. Plan backwards, not panicked.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  <script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  var scrollRaf=0;
+  function emitScroll(){
+    scrollRaf=0;
+    var x=window.scrollX||window.pageXOffset||0;
+    var y=window.scrollY||window.pageYOffset||0;
+    window.parent.postMessage({type:'INLINE_EDIT_SCROLL',scrollX:x,scrollY:y},'*');
+  }
+  window.addEventListener('scroll',function(){
+    if(scrollRaf)return;
+    scrollRaf=requestAnimationFrame(emitScroll);
+  },{passive:true,capture:true});
+  emitScroll();
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>

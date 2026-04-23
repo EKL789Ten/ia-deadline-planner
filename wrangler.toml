@@ -1,0 +1,6 @@
+# Cloudflare Pages configuration
+# Docs: https://developers.cloudflare.com/pages/configuration/wrangler/
+
+name = "ia-planner"            # TODO: change if needed
+pages_build_output_dir = "."   # static site lives at project root
+compatibility_date = "2026-04-01"
